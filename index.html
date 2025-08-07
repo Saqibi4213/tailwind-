@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailwind CSS Animated Cat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes blink {
+      0%, 90%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    @keyframes tail-wag {
+      0%, 100% { transform: rotate(12deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes ear-twitch {
+      0%, 95%, 100% { transform: rotate(0deg); }
+      97% { transform: rotate(-8deg); }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-sky-50 to-sky-200 text-slate-800">
+  <main class="mx-auto max-w-5xl px-6 py-16">
+    <h1 class="text-center text-3xl sm:text-4xl font-semibold tracking-tight mb-10">Tailwind CSS Animated Cat</h1>
+
+    <div class="flex items-center justify-center">
+      <!-- Cat Wrapper -->
+      <div class="relative w-64 h-64 sm:w-72 sm:h-72 drop-shadow-xl select-none animate-[bob_4s_ease-in-out_infinite]">
+        <!-- Tail -->
+        <div class="absolute right-6 top-28 origin-left w-24 h-6 bg-orange-300 rounded-full border-2 border-orange-400 shadow-md animate-[tail-wag_1.2s_ease-in-out_infinite]"></div>
+
+        <!-- Body -->
+        <div class="absolute left-1/2 -translate-x-1/2 bottom-10 w-44 h-28 bg-orange-300 rounded-3xl border-2 border-orange-400 shadow-lg">
+          <!-- Stripes -->
+          <div class="absolute left-5 top-4 w-10 h-1.5 bg-orange-400/70 rounded-full"></div>
+          <div class="absolute left-6 top-7 w-8 h-1.5 bg-orange-400/70 rounded-full"></div>
+          <div class="absolute left-7 top-10 w-6 h-1.5 bg-orange-400/70 rounded-full"></div>
+
+          <!-- Paws -->
+          <div class="absolute -bottom-3 left-6 w-8 h-5 bg-orange-300 rounded-full border-2 border-orange-400"></div>
+          <div class="absolute -bottom-3 right-6 w-8 h-5 bg-orange-300 rounded-full border-2 border-orange-400"></div>
+        </div>
+
+        <!-- Head -->
+        <div class="absolute left-1/2 -translate-x-1/2 top-8 w-40 h-36 bg-orange-300 rounded-[2.25rem] border-2 border-orange-400 shadow-lg">
+          <!-- Ears -->
+          <div class="absolute -top-4 left-6 w-8 h-10 bg-orange-300 border-2 border-orange-400 rounded-tl-[1.25rem] rounded-tr-[0.5rem] -rotate-12 origin-bottom animate-[ear-twitch_6s_ease-in-out_infinite]"></div>
+          <div class="absolute -top-4 right-6 w-8 h-10 bg-orange-300 border-2 border-orange-400 rounded-tr-[1.25rem] rounded-tl-[0.5rem] rotate-12 origin-bottom animate-[ear-twitch_6s_ease-in-out_infinite]"></div>
+
+          <!-- Inner Ears -->
+          <div class="absolute -top-2 left-7 w-4 h-6 bg-pink-200 rounded-tl-xl rounded-tr-md -rotate-12"></div>
+          <div class="absolute -top-2 right-7 w-4 h-6 bg-pink-200 rounded-tr-xl rounded-tl-md rotate-12"></div>
+
+          <!-- Eyes -->
+          <div class="absolute left-1/2 top-14 -translate-x-1/2 flex gap-6">
+            <div class="w-4 h-6 bg-slate-900 rounded-full origin-center animate-[blink_3.5s_ease-in-out_infinite]"></div>
+            <div class="w-4 h-6 bg-slate-900 rounded-full origin-center animate-[blink_3.5s_ease-in-out_infinite]"></div>
+          </div>
+
+          <!-- Nose -->
+          <div class="absolute left-1/2 top-20 -translate-x-1/2 w-3 h-2 bg-pink-300 rounded-b-full border border-pink-400"></div>
+
+          <!-- Mouth -->
+          <div class="absolute left-1/2 top-[5.9rem] -translate-x-1/2 flex gap-1">
+            <div class="w-3 h-3 rounded-b-full border-b-2 border-slate-700"></div>
+            <div class="w-3 h-3 rounded-b-full border-b-2 border-slate-700"></div>
+          </div>
+
+          <!-- Whiskers -->
+          <div class="absolute left-6 top-[5.6rem] w-10 h-0.5 bg-slate-600/80"></div>
+          <div class="absolute left-6 top-[6.2rem] w-10 h-0.5 bg-slate-600/80"></div>
+          <div class="absolute right-6 top-[5.6rem] w-10 h-0.5 bg-slate-600/80"></div>
+          <div class="absolute right-6 top-[6.2rem] w-10 h-0.5 bg-slate-600/80"></div>
+        </div>
+
+        <!-- Floor shadow -->
+        <div class="absolute left-1/2 -translate-x-1/2 bottom-5 w-44 h-6 bg-slate-900/10 blur-md rounded-full"></div>
+      </div>
+    </div>
+
+    <p class="mt-10 text-center text-slate-600">
+      Built with Tailwind CSS (Play CDN). The cat blinks and wags its tail.
+    </p>
+  </main>
+</body>
+</html>
